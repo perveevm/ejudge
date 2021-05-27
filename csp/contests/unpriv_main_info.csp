@@ -277,9 +277,9 @@ $(function() {
 %><s:form id="virtual-stop-form">
 <s:hidden name="action" ac="virtual-stop" /><%
     if (cnts->exam_mode) {
-%><p><button class="ui-button ui-widget" id="virtual-stop-button"><s:_>Stop exam</s:_></button></p><%
+%><p></p><%
     } else {
-%><p><button class="ui-button ui-widget" id="virtual-stop-button"><s:_>Stop virtual contest</s:_></button></p><%
+%><p></p><%
     }
 %></s:form><%
   } else if (!cnts->exam_mode && global->is_virtual <= 0 && start_time > 0 && stop_time <= 0 && enable_user_finish > 0) {

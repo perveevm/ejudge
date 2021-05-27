@@ -478,7 +478,8 @@ write_html_run_status(
         int enable_js_status_menu,
         long long run_fields,
         time_t effective_time,
-        int total_group_score)
+        int total_group_score,
+        int cur_test)
 {
   const struct section_global_data *global = state->global;
   unsigned char status_str[128], score_str[128];
@@ -525,6 +526,17 @@ write_html_run_status(
       || global->score_system == SCORE_OLYMPIAD
       || global->score_system == SCORE_MOSCOW)
     need_extra_col = 1;
+
+  if (status == RUN_RUNNING) {
+    if (cur_test == -1) {
+      cur_test = 1;
+    }
+    fprintf(f, "<td%s>%d</td>", cl, cur_test);
+    if (need_extra_col) {
+      fprintf(f, "<td%s>%s</td>", cl, _("N/A"));
+    }
+    return;
+  }
 
   if (status >= RUN_PSEUDO_FIRST && status <= RUN_PSEUDO_LAST) {
     if (run_fields & (1 << RUN_VIEW_TEST)) {

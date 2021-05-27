@@ -221,7 +221,7 @@
                               0, attempts, disq_attempts, ce_attempts,
                               prev_successes, 0, 1, 0, RUN_VIEW_DEFAULT,
                               effective_time,
-                              total_group_score);
+                              total_group_score, -100);
 %>
   </tr>
 <%

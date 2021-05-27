@@ -107,7 +107,8 @@ write_html_run_status(
         int enable_js_status_menu,
         long long run_fields,
         time_t effective_time,
-        int total_group_score);
+        int total_group_score,
+        int cur_test);
 void
 write_json_run_status(
         const serve_state_t state,
