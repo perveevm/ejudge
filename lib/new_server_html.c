@@ -14925,12 +14925,23 @@ unpriv_submit_run(
     store_flags = STORE_FLAGS_UUID;
     if (testing_report_bson_available() && global->disable_bson_store <= 0) store_flags = STORE_FLAGS_UUID_BSON;
   }
+  int is_hidden = 0;
+  if (cs->upsolving_mode) {
+    if (start_time <= 0 || cs->current_time < start_time) {
+      is_hidden = 1;
+    } else if (stop_time > 0 && cs->current_time >= stop_time) {
+      is_hidden = 1;
+    }
+  }
   run_id = run_add_record(cs->runlog_state,
                           &precise_time,
                           run_size, shaval, &run_uuid,
                           &phr->ip, phr->ssl_flag,
                           phr->locale_id, phr->user_id,
-                          prob_id, lang_id, eoln_type, 0, 0, mime_type,
+                          prob_id, lang_id, eoln_type,
+                          0 /* variant */,
+                          is_hidden,
+                          mime_type,
                           prob->uuid,
                           store_flags,
                           phr->is_job /* is_vcs */,
@@ -16319,9 +16330,9 @@ unpriv_command(
     if (cnts->close_time > 0 && cs->current_time >= cnts->close_time) {
       FAIL2(NEW_SRV_ERR_PERMISSION_DENIED);
     }
-    //if (hdr.stop_time >= 0) {
-    //  FAIL2(NEW_SRV_ERR_PERMISSION_DENIED);
-    //}
+    if (hdr.stop_time > 0) {
+      FAIL2(NEW_SRV_ERR_PERMISSION_DENIED);
+    }
     start_time = run_get_virtual_start_time(cs->runlog_state, phr->user_id);
     if (start_time > 0) {
       FAIL2(NEW_SRV_ERR_CONTEST_ALREADY_STARTED);
