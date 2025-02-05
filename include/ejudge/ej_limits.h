@@ -121,7 +121,7 @@
 #define IS_INVALID_BOOL_2(v) ((v) > 1)
 
 /** max number of supported test groups for group merge mode */
-#define EJ_MAX_TEST_GROUP 15
+#define EJ_MAX_TEST_GROUP 55
 
 /* max number of problems to use stack for problem properties */
 #define EJ_MAX_PINFO_ON_STACK 1024
